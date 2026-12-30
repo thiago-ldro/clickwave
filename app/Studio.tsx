@@ -155,7 +155,7 @@ export function Automation({ paused }: { paused: boolean }) {
 const stack = [
   ["React", "Componentes interativos, como o simulador de projeto."],
   ["Next.js", "Estrutura e geração das páginas do site."],
-  ["Three.js", "Onda de partículas e túnel em 3D."],
+  ["WebGL", "Onda de partículas e túnel em 3D."],
   ["TypeScript", "Verificação de tipos no código das interações."],
   ["Vercel", "Publicação automática a partir do GitHub."],
   ["WhatsApp", "Envio do pedido de orçamento para a equipe."],
@@ -167,6 +167,7 @@ export function Ecosystem() {
       <div className="orbit">
         <div className="core">
           <img
+            loading="lazy"
             src="/clickwave-mark.svg"
             alt="CLICKWAVE"
             width={58}
@@ -402,7 +403,13 @@ export function Quote({ phone }: { phone: string }) {
         <div className="panel brief">
           <div className="bundle">
             {picked.map((i) => (
-              <img key={i} src={"/s" + i + ".webp"} alt="" />
+              <img
+                loading="lazy"
+                decoding="async"
+                key={i}
+                src={"/s" + i + ".webp"}
+                alt=""
+              />
             ))}
           </div>
           <div aria-live="polite">

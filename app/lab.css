@@ -49,7 +49,7 @@ header .tools {
   border-radius: 30px;
 }
 .tools button:hover,
-.tools button[aria-pressed="true"] {
+.tools button:focus-visible {
   background: #288eff26;
   color: #59beff;
 }
@@ -58,17 +58,6 @@ header .tools {
 }
 .tools + .talk {
   margin-left: 0;
-}
-.eq {
-  display: flex;
-  gap: 1px;
-  align-items: center;
-}
-.eq i {
-  width: 2px;
-  height: 12px;
-  background: currentColor;
-  animation: beat 0.45s alternate infinite;
 }
 .console pre {
   white-space: pre-wrap;
@@ -143,9 +132,6 @@ header .tools {
   }
   .tools button {
     min-width: 32px;
-  }
-  .eq {
-    display: none;
   }
   .opening .wave {
     height: 54%;
@@ -731,8 +717,7 @@ html.day {
   color-scheme: light;
   --line: #3264a72b;
 }
-.day body,
-.day .splash {
+.day body {
   color: #0a1933;
   background: #f5f9ff;
 }
@@ -761,7 +746,6 @@ html.day {
 }
 .day nav,
 .day .controls,
-.day .refs,
 .day .world .flex span,
 .day .ticker span {
   color: #465770;
@@ -769,7 +753,6 @@ html.day {
 .day nav a:hover,
 .day .active,
 .day small,
-.day .refline strong,
 .day .simTop span {
   color: #0958de;
 }
@@ -813,7 +796,7 @@ html.day {
 }
 
 .day .tools button:hover,
-.day .tools button[aria-pressed="true"] {
+.day .tools button:focus-visible {
   color: #0a4fc5;
 }
 @media (max-width: 700px) {

@@ -28,9 +28,14 @@ export function Globe({ paused }: { paused: boolean }) {
       last = -1,
       time = 0;
     const cloud: number[][] = [];
-    const observer = new IntersectionObserver(
-      (entries) => (visible = entries[0].isIntersecting),
-    );
+    let redraw = () => {};
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) {
+        if (!img.src) img.src = "/map.png";
+        else redraw();
+      } else cancelAnimationFrame(frame);
+    });
     observer.observe(canvas);
     img.onload = () => {
       const tmp = document.createElement("canvas");
@@ -52,8 +57,9 @@ export function Globe({ paused }: { paused: boolean }) {
         }
       }
       function draw(now: number) {
+        if (!visible) return;
         frame = requestAnimationFrame(draw);
-        if (!visible || now - prev < 33 || (paused && last === angle.current))
+        if (now - prev < 33 || (paused && last === angle.current))
           return;
         const delta = Math.min(48, now - prev);
         prev = now;
@@ -125,9 +131,13 @@ export function Globe({ paused }: { paused: boolean }) {
         });
         ctx.restore();
       }
-      draw(0);
+      redraw = () => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(draw);
+      };
+      redraw();
     };
-    img.src = "/map.png";
+
     return () => {
       img.onload = null;
       observer.disconnect();

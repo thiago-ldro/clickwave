@@ -1,88 +1,8 @@
-import { Moon, Sun, Volume2, VolumeX, Terminal, X } from "lucide-react";
+import { Moon, Sun, Terminal, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-// Non-musical UI feedback and a low, filtered air noise. No audio before opt-in.
-function soundscape() {
-  const audio = new AudioContext();
-  const buffer = audio.createBuffer(1, audio.sampleRate * 4, audio.sampleRate);
-  const samples = buffer.getChannelData(0);
-  for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
-  const air = audio.createBufferSource(),
-    filter = audio.createBiquadFilter(),
-    volume = audio.createGain();
-  air.buffer = buffer;
-  air.loop = true;
-  filter.type = "lowpass";
-  filter.frequency.value = 325;
-  volume.gain.value = 0.051;
-  const pulse = audio.createOscillator(),
-    depth = audio.createGain();
-  pulse.frequency.value = 0.14;
-  depth.gain.value = 115;
-  pulse.connect(depth).connect(filter.frequency);
-  pulse.start();
-  air.connect(filter).connect(volume).connect(audio.destination);
-  air.start();
-  let last = -1;
-  function effect(type: "touch" | "slide" | "click") {
-    const t = audio.currentTime;
-    if (t - last < 0.095) return;
-    last = t;
-    const length = type === "slide" ? 0.52 : type === "touch" ? 0.065 : 0.13;
-    const amp = audio.createGain(),
-      tone = audio.createOscillator();
-    tone.frequency.setValueAtTime(
-      type === "slide" ? 170 : type === "touch" ? 980 : 650,
-      t,
-    );
-    tone.frequency.exponentialRampToValueAtTime(
-      type === "slide" ? 48 : 355,
-      t + length,
-    );
-    amp.gain.setValueAtTime(0.0001, t);
-    amp.gain.exponentialRampToValueAtTime(
-      type === "touch" ? 0.012 : 0.035,
-      t + 0.012,
-    );
-    amp.gain.exponentialRampToValueAtTime(0.0001, t + length);
-    tone.connect(amp).connect(audio.destination);
-    tone.start(t);
-    tone.stop(t + length);
-  }
-  const hover = (e: PointerEvent) => {
-    if ((e.target as Element).closest("a,button")) effect("touch");
-  };
-  const click = () => effect("click");
-  const observer = new IntersectionObserver(
-    (items) => {
-      if (items.some((item) => item.isIntersecting)) effect("slide");
-    },
-    { rootMargin: "-" + Math.round(innerHeight * 0.4) + "px 0px" },
-  );
-  document
-    .querySelectorAll("main>section")
-    .forEach((el) => observer.observe(el));
-  document.addEventListener("pointerover", hover);
-  document.addEventListener("click", click);
-  const focus = () => {
-    if (document.hidden) void audio.suspend();
-    else void audio.resume();
-  };
-  document.addEventListener("visibilitychange", focus);
-  focus();
-  return () => {
-    document.removeEventListener("pointerover", hover);
-    document.removeEventListener("click", click);
-    document.removeEventListener("visibilitychange", focus);
-    observer.disconnect();
-    void audio.close();
-  };
-}
-
 export function Tools() {
-  const [light, setLight] = useState(false),
-    [audio, setAudio] = useState(false);
-  const off = useRef<null | (() => void)>(null);
+  const [light, setLight] = useState(false);
   useEffect(() => {
     let day = false;
     try {
@@ -92,7 +12,6 @@ export function Tools() {
     }
     document.documentElement.classList.toggle("day", day);
     setLight(day);
-    return () => off.current?.();
   }, []);
   function theme(e: React.MouseEvent) {
     const html = document.documentElement;
@@ -117,30 +36,6 @@ export function Tools() {
         onClick={theme}
       >
         {light ? <Moon /> : <Sun />}
-      </button>
-      <button
-        aria-label={audio ? "Desativar som" : "Ativar som"}
-        aria-pressed={audio}
-        onClick={() => {
-          if (audio) {
-            off.current?.();
-            off.current = null;
-          } else off.current = soundscape();
-          setAudio(!audio);
-        }}
-      >
-        {audio ? (
-          <>
-            <Volume2 />
-            <span className="eq">
-              {[1, 2, 3, 4].map((i) => (
-                <i key={i} style={{ animationDelay: -i * 0.36 + "s" }} />
-              ))}
-            </span>
-          </>
-        ) : (
-          <VolumeX />
-        )}
       </button>
     </div>
   );
@@ -264,12 +159,7 @@ export function Console({ paused }: { paused: boolean }) {
       >
         <Terminal size={18} />
       </button>
-      <dialog
-        ref={ref}
-        className="console"
-        aria-label="Terminal WAVE"
-        data-lenis-prevent=""
-      >
+      <dialog ref={ref} className="console" aria-label="Terminal WAVE">
         <div className="inner">
           <button
             className="round close"

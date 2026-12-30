@@ -21,16 +21,26 @@ export function Device({ index, paused }: { index: number; paused: boolean }) {
   const src = "/" + projects[index][3];
   useEffect(() => {
     const v = ref.current!;
+    const posterObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        v.poster = src + ".webp";
+        posterObserver.disconnect();
+      },
+      { rootMargin: "450px" },
+    );
+    posterObserver.observe(v);
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting && !paused) v.play().catch(() => {});
       else v.pause();
     });
     observer.observe(v);
     return () => {
+      posterObserver.disconnect();
       observer.disconnect();
       v.pause();
     };
-  }, [paused, index]);
+  }, [paused, index, src]);
   return (
     <div className={"device device" + index}>
       <video
@@ -38,7 +48,6 @@ export function Device({ index, paused }: { index: number; paused: boolean }) {
         key={src}
         preload="none"
         src={src + ".mp4"}
-        poster={src + ".webp"}
         muted
         loop
         playsInline
@@ -206,40 +215,5 @@ export function Results({ paused }: { paused: boolean }) {
         ))}
       </div>
     </section>
-  );
-}
-
-export function References() {
-  return (
-    <>
-      <small>Design da CLICKWAVE</small>
-      <h3 id="title">Referências visuais</h3>
-      {[
-        ["Active Theory", "O túnel de partículas na transição da abertura."],
-        ["Lusion", "Movimento e luz na superfície da onda."],
-        ["Bruno Simon", "Interações escondidas no terminal WAVE."],
-        ["Spline", "Objetos tridimensionais nas seções de serviços."],
-        ["Nothing", "Pontos de luz e detalhes em azul elétrico."],
-        ["Porsche", "Escolha de componentes no simulador de projeto."],
-        ["Resend", "Hierarquia e contraste no painel de automação."],
-        ["Raycast", "Comandos rápidos e respostas visuais."],
-        ["Apple", "Vidro translúcido, reflexos e acabamento dos dispositivos."],
-        [
-          "Linear",
-          "Luz azul sobre superfícies escuras para criar profundidade.",
-        ],
-        ["Vercel", "Grade, tipografia e espaços livres entre as seções."],
-        ["Stripe", "Gradientes em movimento e transições de cor na onda."],
-        [
-          "Awwwards",
-          "Navegação horizontal, cursor interativo e movimento ligado à rolagem.",
-        ],
-      ].map(([title, details]) => (
-        <p key={title} className="refline">
-          <strong>{title}</strong>
-          {details}
-        </p>
-      ))}
-    </>
   );
 }

@@ -28,7 +28,6 @@ nav,
 .controls,
 .controls button,
 .controls a,
-.bars,
 small,
 .round,
 .ticker,
@@ -66,7 +65,6 @@ header.scrolled {
 .logo svg {
   color: inherit;
   width: 100%;
-  animation: intro 0.7s;
 }
 nav {
   gap: clamp(26px, 3vw, 65px);
@@ -211,7 +209,7 @@ h1 {
   font-size: clamp(62px, min(6.66vw, 11.45vh), 155px);
   margin: 29px 0 26px;
   line-height: 1.06;
-  animation: intro 0.8s;
+
   letter-spacing: -0.062em;
 }
 em {
@@ -252,19 +250,6 @@ p {
   height: 42px;
   color: white;
 }
-.bars {
-  gap: 3px;
-}
-.bars i {
-  width: 2px;
-  background: #2389ff;
-  animation: beat 0.85s alternate infinite;
-}
-@keyframes beat {
-  to {
-    transform: scaleY(0.22);
-  }
-}
 @keyframes intro {
   from {
     opacity: 0.1;
@@ -283,7 +268,7 @@ p {
 .ticker span {
   gap: 3vw;
   padding-left: 3vw;
-  font: 600 1.65vw "Space Grotesk Variable";
+  font: 600 1.65vw "Manrope Variable";
   text-transform: uppercase;
   color: #cad2df;
 }
@@ -505,9 +490,7 @@ textarea {
     font-size: 9px;
     bottom: 24px;
   }
-  .bars i:nth-child(odd) {
-    display: none;
-  }
+
   .ticker span {
     font-size: 18px;
     gap: 24px;

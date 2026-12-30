@@ -1,24 +1,4 @@
 /* Glass, motion and type */
-.splash {
-  position: fixed;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  background: #030509;
-  z-index: 12;
-  animation: fadeout 0.35s 0.48s both;
-  pointer-events: none;
-}
-.splash .logo {
-  font-size: clamp(26px, 4vw, 72px);
-  animation: intro 0.42s both;
-}
-@keyframes fadeout {
-  to {
-    visibility: hidden;
-    opacity: 0;
-  }
-}
 .meter {
   position: fixed;
   inset: 0 0 auto;
@@ -152,39 +132,55 @@ header.scrolled {
     cursor: pointer;
   }
 }
-h1 {
-  animation: none;
+.slogan {
+  height: 3.18em;
+  line-height: 1.06;
 }
-h1 span,
-h1 em {
+.slogan > span {
+  display: block;
+  height: 1.06em;
+  white-space: pre;
+}
+.slogan i {
   display: inline-block;
-  animation: intro 0.65s 0.57s backwards;
+  width: 0.043em;
+  height: 0.76em;
+  margin-left: 0.07em;
+  vertical-align: baseline;
+  background: #48cfff;
+  box-shadow: 0 0 0.17em #198aff77;
+  animation: caret 1s step-end infinite;
 }
-h1 :nth-child(2) {
-  animation-delay: 0.63s;
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
 }
-h1 :nth-child(4) {
-  animation-delay: 0.7s;
+@media (prefers-reduced-motion: no-preference) {
+  html:not(:has(.paused)) {
+    scroll-behavior: smooth;
+  }
+  @supports (animation-timeline: view()) {
+    .rail {
+      transform-origin: top;
+      animation: progressLine linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 80%;
+    }
+    @keyframes progressLine {
+      from {
+        transform: scaleY(0);
+      }
+      to {
+        transform: scaleY(1);
+      }
+    }
+  }
 }
-h1 :nth-child(5) {
-  animation-delay: 0.77s;
-}
-h1 :nth-child(7) {
-  animation-delay: 0.84s;
-}
-h1 :nth-child(8) {
-  animation-delay: 0.91s;
-}
-h1 em:first-of-type {
-  background-image: linear-gradient(95deg, #125bff, #1382ff);
-}
-h1 em:last-child {
-  background-image: linear-gradient(95deg, #1382ff, #60efff);
-}
-h2 em span {
-  background: linear-gradient(115deg, #1885ff, #50dbff);
-  background-clip: text;
-  color: transparent;
+@media (prefers-reduced-motion: reduce) {
+  .slogan i {
+    display: none;
+  }
 }
 .guide {
   position: absolute;
@@ -345,8 +341,7 @@ main:not(.paused) article:hover img {
   font: 13px monospace;
   letter-spacing: 0.14em;
 }
-.view,
-.refs {
+.view {
   display: flex;
   align-items: center;
   gap: 13px;
@@ -468,8 +463,7 @@ main:not(.paused) article:hover img {
 .world canvas:active {
   cursor: grabbing;
 }
-.world .flex span,
-.refs {
+.world .flex span {
   font-size: 14px;
   color: #b6c6dd;
 }
@@ -496,11 +490,6 @@ main:not(.paused) article:hover img {
 .metrics p {
   max-width: 24ch;
 }
-.refline strong {
-  display: block;
-  color: #7dbbff;
-  font-size: 16px;
-}
 .metal {
   margin: 6vw 0 4vw;
   position: relative;
@@ -512,7 +501,7 @@ main:not(.paused) article:hover img {
   width: 100%;
   height: auto;
 }
-.metal:after {
+.metal:hover:after {
   content: "";
   position: absolute;
   inset: 0;
@@ -524,9 +513,6 @@ main:not(.paused) article:hover img {
     transparent
   );
   mix-blend-mode: screen;
-}
-.refs:hover {
-  color: white;
 }
 @media (max-width: 1100px) {
   .cards {
@@ -629,11 +615,6 @@ main:not(.paused) article:hover img {
     flex-wrap: wrap;
     row-gap: 26px;
   }
-  .refs {
-    order: 3;
-    width: 100%;
-    font-size: 13px;
-  }
   .metal {
     margin-block: 42px 28px;
   }
@@ -652,8 +633,7 @@ main:not(.paused) article:hover img {
   width: 100%;
   min-height: 78svh;
 }
-.paused .switch,
-.paused .splash {
+.paused .switch {
   display: none;
 }
 .paused h1 * {
@@ -676,7 +656,6 @@ main:not(.paused) article:hover img {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .splash,
   .halo {
     display: none;
   }
@@ -724,4 +703,15 @@ main:not(.paused) article:hover img {
 }
 .halo.preview span {
   white-space: nowrap;
+}
+.wave img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: screen;
+}
+.day .wave img {
+  filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: multiply;
 }

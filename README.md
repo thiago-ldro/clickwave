@@ -1,14 +1,16 @@
 # CLICKWAVE
 
-Site institucional em Next.js, TypeScript, Tailwind CSS, Three.js, Lenis e GSAP.
+Site institucional em Next.js, TypeScript, Tailwind CSS, WebGL e animações nativas do navegador.
 
 Use Node 24 e execute `npm ci` e `npm run dev`. Para verificar a versão de produção, execute `npm run build` e `npm start`.
 
 ## Conteúdo e configuração
 
-- Em `app/page.tsx`, edite serviços e etapas. Os projetos conceituais, resultados e referências visuais ficam em `app/Showcase.tsx`. Para alterar as cenas, consulte `app/effects.css` e os arquivos em `public/`.
+- Em `app/page.tsx`, edite serviços e etapas. Os projetos conceituais e resultados ficam em `app/Showcase.tsx`. Para alterar as cenas, consulte `app/effects.css` e os arquivos em `public/`.
 - Defina `NEXT_PUBLIC_WHATSAPP` com DDI, DDD e número comercial na Vercel ou em .env.local e faça um novo build. Esse número será público. Sem a variável, o formulário e o simulador usam o número comercial definido em `app/Brand.tsx`. O site não armazena os dados do formulário.
-- A onda em `app/Wave.tsx` usa Canvas e um shader WebGL. Se o aparelho não oferecer WebGL, o desenho permanece estático.
+- A onda em `app/Wave.tsx` usa texturas WebP e shaders WebGL. Se o aparelho não oferecer WebGL, o desenho permanece estático.
+
+- Em `app/Slogan.tsx`, cada slogan possui três linhas. O primeiro é renderizado completo no HTML e permanece fixo quando as animações estão pausadas.
 
 ## Recursos visuais
 
@@ -20,7 +22,7 @@ Use Node 24 e execute `npm ci` e `npm run dev`. Para verificar a versão de prod
 
 - As conversas em `Automation` e as comparações em `Compare` são demonstrações locais. A órbita mostra a stack do próprio site. Em `app/Studio.tsx`, personalize o configurador alterando `options` e `goals`. O pedido é gerado localmente. O envio depende da ação do visitante no WhatsApp.
 - Para exibir os depoimentos, preencha `stories` em `app/Studio.tsx` apenas com relatos aprovados e mídias autorizadas para publicação no site e no repositório público. Sem dados a seção fica oculta.
-- O áudio é sintetizado pelo navegador depois de ativado no menu. Só a preferência de tema é gravada no armazenamento local.
+- Só a preferência de tema é gravada no armazenamento local.
 - Digite WAVE fora de campos de entrada ou abra o terminal no rodapé. O comando `ajuda` lista os efeitos locais disponíveis. Não há execução de comandos do sistema.
 
 

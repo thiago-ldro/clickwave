@@ -95,9 +95,6 @@ a.logo svg {
 .day a.logo {
   color: #0a1933;
 }
-.splash a.logo {
-  width: min(58vw, 430px);
-}
 .footerChat {
   display: inline-flex;
   align-items: center;

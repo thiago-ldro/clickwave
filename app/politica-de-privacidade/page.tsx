@@ -77,8 +77,7 @@ const sections: Sections = [
       <p>
         Quando você muda o tema, o site salva a opção clara ou escura no
         armazenamento local do navegador, na chave <code>cw-theme</code>. Ela
-        permanece até que você a altere ou apague os dados do site. O som começa
-        desativado.
+        permanece até que você a altere ou apague os dados do site.
       </p>
       <p>
         O site não instala pixels de publicidade nem usa cookies próprios para

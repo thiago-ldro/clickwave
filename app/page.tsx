@@ -20,10 +20,11 @@ import { Tools, Console } from "./Controls";
 
 import { Logo, phone, CompanyFooter, Notice } from "./Brand";
 import { Globe } from "./Globe";
-import { Device, Portfolio, Results, References, projects } from "./Showcase";
+import { Device, Portfolio, Results, projects } from "./Showcase";
 import "./effects.css";
 import { Automation, Compare, Quote, Ecosystem, Testimonials } from "./Studio";
 import "./lab.css";
+import { Slogan } from "./Slogan";
 import Wave from "./Wave";
 
 const nav = ["Início", "Soluções", "Projetos", "Sobre", "Contato"];
@@ -93,8 +94,11 @@ export default function Home() {
   useEffect(() => {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    const gate = document.querySelector<HTMLElement>(".gate")!;
+    const header = document.querySelector("header")!;
+    const sections = anchors.map((a) => document.getElementById(a)!);
+    let previous = -1;
     function scroll() {
-      const gate = document.querySelector<HTMLElement>(".gate")!;
       const f =
         paused || gate.classList.contains("flat")
           ? 0
@@ -116,11 +120,14 @@ export default function Home() {
                   ),
               ),
             );
-      gate.style.setProperty("--portal", String(f));
-      gate.classList.toggle("tunneling", f > 0.53);
-      gate.style.setProperty("--fade", String(Math.max(0, 1 - f * 1.85)));
-      gate.style.setProperty("--exit", String(Math.min(1, 1.5 - f)));
-      gate.style.setProperty("--zoom", String(1 + f * 0.24));
+      if (f !== previous) {
+        previous = f;
+        gate.style.setProperty("--portal", String(f));
+        gate.classList.toggle("tunneling", f > 0.53);
+        gate.style.setProperty("--fade", String(Math.max(0, 1 - f * 1.85)));
+        gate.style.setProperty("--exit", String(Math.min(1, 1.5 - f)));
+        gate.style.setProperty("--zoom", String(1 + f * 0.24));
+      }
       document.documentElement.style.setProperty(
         "--progress",
         String(
@@ -128,12 +135,9 @@ export default function Home() {
             Math.max(1, document.documentElement.scrollHeight - innerHeight),
         ),
       );
-      const current = anchors.reduce(
+      const current = sections.reduce(
         (v, a, i) =>
-          document.getElementById(a)!.getBoundingClientRect().top <
-          innerHeight * 0.45
-            ? i
-            : v,
+          a.getBoundingClientRect().top < innerHeight * 0.45 ? i : v,
         0,
       );
       setActive(
@@ -141,69 +145,46 @@ export default function Home() {
           ? 4
           : current,
       );
-      document
-        .querySelector("header")!
-        .classList.toggle("scrolled", scrollY > 40);
+      header.classList.toggle("scrolled", scrollY > 40);
     }
     scroll();
     window.addEventListener("scroll", scroll);
     window.addEventListener("resize", scroll);
-    let done = false,
-      clean = () => {};
-    if (!reduced && !paused)
-      Promise.all([
-        import("lenis"),
-        import("gsap"),
-        import("gsap/ScrollTrigger"),
-        import("gsap/SplitText"),
-      ]).then(
-        ([{ default: Lenis }, { gsap }, { ScrollTrigger }, { SplitText }]) => {
-          if (done) return;
-          const lenis = new Lenis({
-            autoRaf: true,
-            anchors: true,
-            prevent: (el) => el.tagName === "DIALOG",
-          });
-          gsap.registerPlugin(ScrollTrigger, SplitText);
-          const ctx = gsap.context(() => {
-            gsap.utils.toArray<HTMLElement>("h2.reveal").forEach((el) => {
-              const split = new SplitText(el, { type: "words", tag: "span" });
-              gsap.from(split.words, {
-                opacity: 0,
-                y: 20,
-                stagger: 0.078,
-                duration: 0.56,
-                scrollTrigger: { trigger: el, start: "top 94%" },
-              });
-            });
-            gsap.utils.toArray<HTMLElement>(".reveal:not(h2)").forEach((el) =>
-              gsap.from(el, {
-                y: 36,
-                opacity: 0,
-                duration: 0.8,
-                scrollTrigger: { trigger: el, start: "top 96%" },
-              }),
-            );
-            gsap.from(".rail", {
-              scaleY: 0,
-              transformOrigin: "top",
-              scrollTrigger: {
-                trigger: ".steps",
-                start: "top 75%",
-                end: "bottom 60%",
-                scrub: true,
-              },
-            });
-          });
-          clean = () => {
-            ctx.revert();
-            lenis.destroy();
-          };
-        },
-      );
+    const images = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const img = entry.target as HTMLImageElement;
+          img.src = img.dataset.src!;
+          images.unobserve(img);
+        }
+      },
+      { rootMargin: "400px" },
+    );
+    document
+      .querySelectorAll("img[data-src]:not([src])")
+      .forEach((img) => images.observe(img));
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        if (entry.boundingClientRect.top > innerHeight * 0.45)
+          entry.target.animate(
+            [
+              { opacity: 0, transform: "translateY(24px)" },
+              { opacity: 1, transform: "none" },
+            ],
+            { duration: 530, easing: "ease-out" },
+          );
+      }
+    });
+    if (!paused && !reduced)
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => observer.observe(el));
     return () => {
-      done = true;
-      clean();
+      images.disconnect();
+      observer.disconnect();
       window.removeEventListener("scroll", scroll);
       window.removeEventListener("resize", scroll);
     };
@@ -253,9 +234,6 @@ export default function Home() {
   }, [paused]);
   return (
     <main className={paused ? "paused" : ""}>
-      <div className="splash" aria-hidden inert>
-        <Logo />
-      </div>
       <div className="meter" />
       <div className="halo" aria-hidden>
         <span>Ver projeto ↗</span>
@@ -300,13 +278,7 @@ export default function Home() {
           </div>
           <div className="intro">
             <small>Agência digital</small>
-            <h1>
-              <span>CRIAMOS</span> <span>O</span>
-              <br />
-              <span>PRÓXIMO</span> <span>NÍVEL</span>
-              <br />
-              <em>DO</em> <em>DIGITAL.</em>
-            </h1>
+            <Slogan key={paused ? "static" : "typing"} paused={paused} />
             <p>
               Unimos estratégia, design e tecnologia para transformar marcas em
               experiências digitais que geram resultados.
@@ -329,22 +301,6 @@ export default function Home() {
               onClick={() => setPaused(!paused)}
               aria-label={paused ? "Ativar animações" : "Pausar animações"}
             >
-              <span className="bars">
-                {Array.from({ length: 27 }, (_, i) => (
-                  <i
-                    key={i}
-                    style={{
-                      height:
-                        4 +
-                        Math.round(
-                          Math.abs(Math.sin(i * 44 + 1) * Math.cos(i * 0.3)) *
-                            20,
-                        ),
-                      animationDelay: (-i * 170) / 1000 + "s",
-                    }}
-                  />
-                ))}
-              </span>
               <span className="round">
                 {paused ? <Play size={14} /> : <Pause size={14} />}
               </span>
@@ -409,7 +365,8 @@ export default function Home() {
                   width="740"
                   height="500"
                   loading="lazy"
-                  src={"/s" + i + ".webp"}
+                  decoding="async"
+                  data-src={"/s" + i + ".webp"}
                 />
               </div>
               <h3>{title}</h3>
@@ -470,9 +427,6 @@ export default function Home() {
           >
             WhatsApp <ArrowUpRight size={17} />
           </a>
-          <button className="refs" onClick={() => show(-2)}>
-            Referências visuais <ArrowUpRight size={15} />
-          </button>
           <Console paused={paused} />
           <a className="round" aria-label="Voltar ao topo" href="#inicio">
             <ArrowUp />
@@ -493,6 +447,7 @@ export default function Home() {
           <img
             src="/chrome.webp"
             loading="lazy"
+            decoding="async"
             width="2893"
             height="340"
             alt=""
@@ -502,7 +457,6 @@ export default function Home() {
       </footer>
       <dialog
         ref={modal}
-        data-lenis-prevent=""
         onClose={() => setProject(-1)}
         aria-labelledby="title"
         onClick={(e) => {
@@ -517,9 +471,7 @@ export default function Home() {
           >
             <X />
           </button>
-          {project === -2 ? (
-            <References />
-          ) : project >= 0 ? (
+          {project >= 0 ? (
             <>
               <small>Projeto conceitual</small>
               <h3 id="title">{projects[project][0]}</h3>
