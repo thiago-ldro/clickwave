@@ -16,10 +16,9 @@ import {
   PanelsTopLeft,
   Mouse,
 } from "lucide-react";
-import { Robot } from "./Robot";
 import { Tools, Console } from "./Controls";
 
-import { Logo, Wordmark, phone, CompanyFooter, Notice } from "./Brand";
+import { Logo, phone, CompanyFooter, Notice } from "./Brand";
 import { Globe } from "./Globe";
 import { Device, Portfolio, Results, References, projects } from "./Showcase";
 import "./effects.css";
@@ -296,7 +295,6 @@ export default function Home() {
       <div className="gate" id="inicio">
         <section className="opening">
           <Wave paused={paused} />
-          <Robot paused={paused} />
           <div aria-hidden className="guide">
             <i /> <i /> <i /> <i />
           </div>
@@ -480,8 +478,25 @@ export default function Home() {
             <ArrowUp />
           </a>
         </div>
-        <div className="metal" aria-hidden="true">
-          <Wordmark />
+        <div
+          className="metal"
+          aria-hidden
+          onPointerMove={(e) => {
+            if (paused) return;
+            const r = e.currentTarget.getBoundingClientRect();
+            e.currentTarget.style.setProperty(
+              "--shine",
+              (100 * (e.clientX - r.x)) / r.width + "%",
+            );
+          }}
+        >
+          <img
+            src="/chrome.webp"
+            loading="lazy"
+            width="2893"
+            height="340"
+            alt=""
+          />
         </div>
         <CompanyFooter />
       </footer>

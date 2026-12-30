@@ -20,7 +20,7 @@ Use Node 24 e execute `npm ci` e `npm run dev`. Para verificar a versão de prod
 
 - As conversas em `Automation` e as comparações em `Compare` são demonstrações locais. A órbita mostra a stack do próprio site. Em `app/Studio.tsx`, personalize o configurador alterando `options` e `goals`. O pedido é gerado localmente. O envio depende da ação do visitante no WhatsApp.
 - Para exibir os depoimentos, preencha `stories` em `app/Studio.tsx` apenas com relatos aprovados e mídias autorizadas para publicação no site e no repositório público. Sem dados a seção fica oculta.
-- O robô usa Three.js com um render estático de reserva em `public/wavebot.webp`. O áudio é sintetizado pelo navegador depois de ativado no menu. Só a preferência de tema é gravada no armazenamento local.
+- O áudio é sintetizado pelo navegador depois de ativado no menu. Só a preferência de tema é gravada no armazenamento local.
 - Digite WAVE fora de campos de entrada ou abra o terminal no rodapé. O comando `ajuda` lista os efeitos locais disponíveis. Não há execução de comandos do sistema.
 
 

@@ -46,9 +46,9 @@ const sections: Sections = [
     <>
       <p>
         Os projetos indicados como conceituais e os comparativos de antes e
-        depois ilustram possibilidades de design e atendimento. As conversas do
-        Wave são simulações. Elas não processam pagamentos, não criam pedidos e
-        não confirmam agendamentos reais.
+        depois ilustram possibilidades de design e atendimento. As conversas de
+        atendimento são simulações. Elas não processam pagamentos, não criam
+        pedidos e não confirmam agendamentos reais.
       </p>
       <p>
         Os indicadores apresentados descrevem resultados divulgados pela

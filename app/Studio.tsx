@@ -86,8 +86,7 @@ export function Automation({ paused }: { paused: boolean }) {
           Do primeiro “oi” <em>à conversão.</em>
         </h2>
         <p>
-          Escolha um cenário e acompanhe o Wave, nosso mascote, em uma simulação
-          de atendimento por IA.
+          Escolha um cenário e acompanhe cada etapa de um atendimento por IA.
         </p>
         <div className="choices">
           {(["Loja online", "Agendamento"] as const).map((s, i) => (
@@ -107,8 +106,7 @@ export function Automation({ paused }: { paused: boolean }) {
       </div>
       <div className="panel sim">
         <div className="simTop">
-          <img alt="" src="/wavebot.webp" width={74} height={74} />
-          <strong>Wave</strong>
+          <strong>Fluxo de IA</strong>
           <span>Simulação</span>
           {!paused && (
             <button
@@ -157,7 +155,7 @@ export function Automation({ paused }: { paused: boolean }) {
 const stack = [
   ["React", "Componentes interativos, como o simulador de projeto."],
   ["Next.js", "Estrutura e geração das páginas do site."],
-  ["Three.js", "Onda, partículas e mascote em 3D."],
+  ["Three.js", "Onda de partículas e túnel em 3D."],
   ["TypeScript", "Verificação de tipos no código das interações."],
   ["Vercel", "Publicação automática a partir do GitHub."],
   ["WhatsApp", "Envio do pedido de orçamento para a equipe."],
@@ -271,7 +269,7 @@ export function Compare() {
               </div>
             ) : (
               <div className="conversation">
-                <b>{after ? "Wave • Automático" : "Atendimento manual"}</b>
+                <b>{after ? "Atendimento automático" : "Atendimento manual"}</b>
                 <span>Quero marcar uma visita.</span>
                 <span>
                   {after
