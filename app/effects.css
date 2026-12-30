@@ -506,22 +506,10 @@ main:not(.paused) article:hover img {
   position: relative;
   perspective: 700px;
 }
-.metal img {
+.metal svg {
+  display: block;
   width: 100%;
   height: auto;
-}
-.metal:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  mask: url(/chrome.webp) center/100% 100%;
-  background: radial-gradient(
-    ellipse 12% 99% at var(--shine, 35%) 50%,
-    #caffffcc,
-    #007aff80,
-    transparent
-  );
-  mix-blend-mode: screen;
 }
 .refs:hover {
   color: white;

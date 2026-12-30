@@ -1,0 +1,126 @@
+.company {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 30px 0 38px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: #b9c3d2;
+}
+.company strong {
+  display: block;
+  color: #f1f6ff;
+  font-size: 15px;
+  letter-spacing: 0.03em;
+  margin-bottom: 7px;
+}
+.identity,
+.legalLinks {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 25px;
+}
+.identity {
+  gap: 5px 14px;
+}
+.identity span + span {
+  border-left: 1px solid #8091aa60;
+  padding-left: 14px;
+}
+.legalLinks a,
+.waNotice a {
+  padding: 4px 0;
+  text-decoration: underline;
+  text-decoration-color: #829abb70;
+  text-underline-offset: 5px;
+}
+.legalLinks a:hover,
+.waNotice a:hover {
+  color: #64cdff;
+}
+.waNotice {
+  line-height: 1.65;
+  font-size: 13px;
+  color: #bac5d4;
+  margin: 16px 0;
+}
+.waNotice a {
+  color: #93c6ff;
+  text-underline-offset: 3px;
+}
+.day .company,
+.day .waNotice {
+  color: #39506d;
+}
+.day .company strong {
+  color: #07172e;
+}
+.day :is(.waNotice a, .legalLinks a:hover) {
+  color: #064bbb;
+}
+@media (max-width: 540px) {
+  .company {
+    font-size: 13px;
+    padding: 23px 0 32px;
+    gap: 18px;
+  }
+  .legalLinks {
+    gap: 6px 18px;
+  }
+  .identity {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .identity span + span {
+    border: none;
+    padding: 0;
+  }
+}
+a.logo {
+  display: flex;
+  align-items: center;
+  width: clamp(154px, 13.3vw, 224px);
+  color: #fff;
+  flex: none;
+}
+a.logo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: inherit;
+}
+.day a.logo {
+  color: #0a1933;
+}
+.splash a.logo {
+  width: min(58vw, 430px);
+}
+.footerChat {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.footerChat svg {
+  color: #388dff;
+}
+footer .metal {
+  color: #fff;
+}
+.day footer .metal {
+  color: #0a1933;
+}
+@media (max-width: 700px) {
+  header a.logo {
+    width: clamp(118px, 36vw, 170px);
+  }
+}
+@media (max-width: 355px) {
+  header a.logo {
+    width: 109px;
+  }
+}

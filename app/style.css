@@ -64,8 +64,8 @@ header.scrolled {
   line-height: 1;
 }
 .logo svg {
-  color: #1678ff;
-  width: 1.83em;
+  color: inherit;
+  width: 100%;
   animation: intro 0.7s;
 }
 nav {

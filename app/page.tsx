@@ -19,6 +19,7 @@ import {
 import { Robot } from "./Robot";
 import { Tools, Console } from "./Controls";
 
+import { Logo, Wordmark, phone, CompanyFooter, Notice } from "./Brand";
 import { Globe } from "./Globe";
 import { Device, Portfolio, Results, References, projects } from "./Showcase";
 import "./effects.css";
@@ -76,20 +77,6 @@ const steps = [
     "Acompanhamos o uso e ajustamos as próximas ações com base nos dados.",
   ],
 ];
-const phone =
-  process.env.NEXT_PUBLIC_WHATSAPP?.replace(/\D/g, "") || "5588997820119";
-function Logo() {
-  return (
-    <a className="logo" href="#inicio">
-      <svg viewBox="0 0 54 40" width="44" fill="currentColor" aria-hidden>
-        <path d="M0 23Q15 -8 33 5Q23 4 15 15Q9 23 0 23" />
-        <path d="M1 31C22 28 17 0 50 10C26 8 30 40 1 31" />
-        <path d="M18 36C35 32 33 12 54 14Q41 42 18 36" />
-      </svg>
-      CLICKWAVE
-    </a>
-  );
-}
 export default function Home() {
   const [open, setOpen] = useState(false),
     [paused, setPaused] = useState(false),
@@ -477,7 +464,14 @@ export default function Home() {
       </section>
       <footer>
         <div className="flex justify-between items-center">
-          <Logo />
+          <a
+            className="footerChat"
+            href={"https://wa.me/" + phone}
+            target="_blank"
+            rel="noreferrer"
+          >
+            WhatsApp <ArrowUpRight size={17} />
+          </a>
           <button className="refs" onClick={() => show(-2)}>
             Referências visuais <ArrowUpRight size={15} />
           </button>
@@ -486,26 +480,10 @@ export default function Home() {
             <ArrowUp />
           </a>
         </div>
-        <div
-          className="metal"
-          aria-hidden
-          onPointerMove={(e) => {
-            if (paused) return;
-            const r = e.currentTarget.getBoundingClientRect();
-            e.currentTarget.style.setProperty(
-              "--shine",
-              (100 * (e.clientX - r.x)) / r.width + "%",
-            );
-          }}
-        >
-          <img
-            src="/chrome.webp"
-            loading="lazy"
-            width="3200"
-            height="350"
-            alt=""
-          />
+        <div className="metal" aria-hidden="true">
+          <Wordmark />
         </div>
+        <CompanyFooter />
       </footer>
       <dialog
         ref={modal}
@@ -589,6 +567,7 @@ export default function Home() {
                     maxLength={900}
                   />
                 </label>
+                <Notice />
                 <button className="pill primary">
                   Continuar no WhatsApp <ArrowUpRight />
                 </button>

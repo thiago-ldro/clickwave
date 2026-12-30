@@ -1,3 +1,4 @@
+import { Notice } from "./Brand";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
@@ -167,7 +168,12 @@ export function Ecosystem() {
     <section className="block duo stack">
       <div className="orbit">
         <div className="core">
-          <img src="/icon.svg" alt="CLICKWAVE" width={58} height={44} />
+          <img
+            src="/clickwave-mark.svg"
+            alt="CLICKWAVE"
+            width={58}
+            height={44}
+          />
         </div>
         <div className="wheel">
           {stack.map(([name], i) => (
@@ -408,6 +414,7 @@ export function Quote({ phone }: { phone: string }) {
             <p>{extras.join(" • ") || "Funcionalidades a definir"}</p>
           </div>
           <p>Preço e prazo sob consulta.</p>
+          <Notice />
           <a
             className="pill primary"
             href={

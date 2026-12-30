@@ -1,0 +1,69 @@
+export const phone =
+  process.env.NEXT_PUBLIC_WHATSAPP?.replace(/\D/g, "") || "5588997820119";
+export function Wordmark() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="18 18 2012 337"
+      fill="currentColor"
+      fillRule="evenodd"
+    >
+      <path d="M19 172 Q17 169 22 167 Q66 145 115 128 C138 177 155 217 170 241 C176 252 183 259 194 259 C212 259 225 234 244 197 C265 155 289 138 323 137.5 C365 137 384 155 406 199 C426 238 436 258 454 258 C468 258 477 240 490 211 L526 138 Q531 127 537 126 L615 115 Q627 113 624 121 C614 147 579 226 557 272 C529 331 506 354 451 354.5 C399 355 378 333 353 288 C337 259 326 240 311 240 C294 240 285 254 266 287 C240 333 218 355 170 354.5 C117 355 96 327 69 275 Q39 217 19 172 Z" />
+      <path d="M549 93 Q558 66 572 40 Q577 28 597 25 L646 19 Q662 17 659 26 C657 35 647 61 639 75 Q634 86 619 88 L560 98 Q545 100 549 93 Z" />
+      <path
+        d="M862 165 Q862 169 857 169 L811 175 C798 154 786 145 763 145 C732 145 710 169 710 204 C710 238 732 263 764 263 C785 263 800 251 812 231 L859 238 Q864 239 861 247 C845 289 809 311 764 311 C698 311 656 268 656 204 C656 139 700 98 764 98 C810 98 850 121 862 165 Z
+M872 94 H921.5 V306.5 H872 Z
+M934 112 C934 96 945 87 961 87 C977 87 988 96 988 112 C988 128 978 138 961 138 C944 138 934 128 934 112 Z M937 153.5 H984.5 V306.5 H937 Z
+M1154 208 L1110 210 Q1105 210 1102 205 C1096 196 1088 192 1077 192 C1056 192 1042 207 1042 230 C1042 253 1056 268 1077 268 C1090 268 1097 261 1107 249 Q1109 248 1114 249 L1149 251 Q1155 251 1152 258 C1138 295 1113 311 1077 311 C1027 311 993 278 993 230 C993 183 1027 149.5 1077 149.5 C1116 149.5 1149 171 1154 208 Z
+M1162 94 H1211 V207 L1262 154 H1358 L1384 249 L1414 154 H1456 L1486 249 L1512 154 H1557 Q1564 154 1562 160 L1516 306 L1460 307 L1434 223 L1407 306 H1354 L1312 170 L1254 228 L1325 306.5 H1262 L1211 250 V306.5 H1162 Z
+M1561 194 C1569 161 1596 150 1631 150 C1684 150 1706 173 1706 229 V306.5 H1660 L1659 292 C1645 305 1631 311 1607 311 C1576 311 1553 295 1553 264 C1553 226 1582 213 1626 213 L1659 212.5 V207 C1659 193 1649 187 1631 187 C1618 187 1610 191 1605 202 L1565 200 Q1559 200 1561 194 Z
+M1659 243 L1633 244 C1612 244 1601 249 1601 260 C1601 269 1608 275 1621 275 C1645 275 1659 265 1659 247 Z
+M1704 154 L1755 154 L1791 255 L1826 154 H1878 L1817 306 H1765 Z
+M1916 244 C1919 262 1932 273 1951 273 C1962 273 1970 267 1978 257 L2026 259 C2014 295 1986 311 1949 311 C1899 311 1868 278 1868 230 C1868 181 1903 150 1948 150 C2004 150 2029 181 2029 243 Z
+M1918 211 Q1916 210 1919 206 C1926 194 1935 188 1949 188 C1967 188 1977 197 1981 211 Q1952 213 1918 211 Z"
+      />
+    </svg>
+  );
+}
+export function Logo({ href = "#inicio" }: { href?: string }) {
+  return (
+    <a className="logo" href={href} aria-label="CLICKWAVE DIGITAL – Início">
+      <Wordmark />
+    </a>
+  );
+}
+export const business = {
+  name: "CLK DIGITAL LTDA",
+  brand: "CLICKWAVE DIGITAL",
+  cnpj: "66.697.929/0001-20",
+};
+export const privacy = "/politica-de-privacidade";
+export const terms = "/termos-de-uso";
+export function CompanyFooter() {
+  return (
+    <div className="company">
+      <div>
+        <strong>{business.brand}</strong>
+        <div className="identity">
+          <span>{business.name}</span>
+          <span>CNPJ nº {business.cnpj}</span>
+        </div>
+      </div>
+      <div className="legalLinks">
+        <a href={privacy}>Política de Privacidade</a>
+        <a href={terms}>Termos de Uso</a>
+      </div>
+    </div>
+  );
+}
+export function Notice() {
+  return (
+    <div className="waNotice">
+      Ao continuar, o WhatsApp recebe o texto do pedido. Você pode revisá-lo
+      antes de enviar.{" "}
+      <a href={privacy} target="_blank" rel="noopener noreferrer">
+        Política de Privacidade
+      </a>
+    </div>
+  );
+}

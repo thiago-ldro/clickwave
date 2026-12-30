@@ -7,7 +7,7 @@ Use Node 24 e execute `npm ci` e `npm run dev`. Para verificar a versão de prod
 ## Conteúdo e configuração
 
 - Em `app/page.tsx`, edite serviços e etapas. Os projetos conceituais, resultados e referências visuais ficam em `app/Showcase.tsx`. Para alterar as cenas, consulte `app/effects.css` e os arquivos em `public/`.
-- Defina `NEXT_PUBLIC_WHATSAPP` com DDI, DDD e número comercial na Vercel ou em .env.local e faça um novo build. Esse número será público. Sem a variável, o formulário e o simulador usam o número comercial definido em `app/page.tsx`. O site não armazena os dados do formulário.
+- Defina `NEXT_PUBLIC_WHATSAPP` com DDI, DDD e número comercial na Vercel ou em .env.local e faça um novo build. Esse número será público. Sem a variável, o formulário e o simulador usam o número comercial definido em `app/Brand.tsx`. O site não armazena os dados do formulário.
 - A onda em `app/Wave.tsx` usa Canvas e um shader WebGL. Se o aparelho não oferecer WebGL, o desenho permanece estático.
 
 ## Recursos visuais
@@ -22,3 +22,8 @@ Use Node 24 e execute `npm ci` e `npm run dev`. Para verificar a versão de prod
 - Para exibir os depoimentos, preencha `stories` em `app/Studio.tsx` apenas com relatos aprovados e mídias autorizadas para publicação no site e no repositório público. Sem dados a seção fica oculta.
 - O robô usa Three.js com um render estático de reserva em `public/wavebot.webp`. O áudio é sintetizado pelo navegador depois de ativado no menu. Só a preferência de tema é gravada no armazenamento local.
 - Digite WAVE fora de campos de entrada ou abra o terminal no rodapé. O comando `ajuda` lista os efeitos locais disponíveis. Não há execução de comandos do sistema.
+
+
+## Marca e documentos legais
+
+A marca em SVG e a identificação empresarial estão em `app/Brand.tsx`. O símbolo isolado aparece em `public/clickwave-mark.svg` e no favicon em `app/icon.svg`. Os conteúdos em `app/politica-de-privacidade/page.tsx` e `app/termos-de-uso/page.tsx` usam a estrutura comum de `app/Legal.tsx`. Ao alterar formulários, armazenamento, fornecedores ou práticas de atendimento, revise a política e a data de atualização.
