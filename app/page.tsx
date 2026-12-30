@@ -16,6 +16,9 @@ import {
   PanelsTopLeft,
   Mouse,
 } from "lucide-react";
+import { Globe } from "./Globe";
+import { Device, Portfolio, Results, References, projects } from "./Showcase";
+import "./effects.css";
 import Wave from "./Wave";
 
 const nav = ["Início", "Soluções", "Projetos", "Sobre", "Contato"];
@@ -52,18 +55,6 @@ const services = [
     PanelsTopLeft,
   ],
 ] as const;
-const projects = [
-  [
-    "NØVA",
-    "Fintech • Produto digital",
-    "Um aplicativo financeiro que reúne saldo, metas e histórico de transações. O protótipo explora cartões virtuais e uma navegação pensada para uso com uma mão.",
-  ],
-  [
-    "Forma",
-    "Arquitetura • Identidade visual",
-    "Uma identidade modular para um estúdio de arquitetura. Linhas, vãos e sombras inspiram o símbolo e a composição do catálogo de obras.",
-  ],
-];
 const steps = [
   [
     "Imersão",
@@ -102,9 +93,19 @@ export default function Home() {
     modal.current?.showModal();
   }
   useEffect(() => {
+    setPaused(matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
+  useEffect(() => {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setPaused(reduced);
+
     function scroll() {
+      document.documentElement.style.setProperty(
+        "--progress",
+        String(
+          scrollY /
+            Math.max(1, document.documentElement.scrollHeight - innerHeight),
+        ),
+      );
       const current = anchors.reduce(
         (v, a, i) =>
           document.getElementById(a)!.getBoundingClientRect().top <
@@ -113,7 +114,11 @@ export default function Home() {
             : v,
         0,
       );
-      setActive(current);
+      setActive(
+        scrollY + innerHeight >= document.documentElement.scrollHeight - 3
+          ? 4
+          : current,
+      );
       document
         .querySelector("header")!
         .classList.toggle("scrolled", scrollY > 40);
@@ -122,23 +127,33 @@ export default function Home() {
     window.addEventListener("scroll", scroll);
     let done = false,
       clean = () => {};
-    if (!reduced)
+    if (!reduced && !paused)
       Promise.all([
         import("lenis"),
         import("gsap"),
         import("gsap/ScrollTrigger"),
-      ]).then(([{ default: Lenis }, { gsap }, { ScrollTrigger }]) => {
-        if (done) return;
-        const lenis = new Lenis({
-          autoRaf: true,
-          anchors: true,
-          prevent: (el) => el.tagName === "DIALOG",
-        });
-        gsap.registerPlugin(ScrollTrigger);
-        const ctx = gsap.context(() => {
-          gsap.utils
-            .toArray<HTMLElement>(".reveal")
-            .forEach((el) =>
+        import("gsap/SplitText"),
+      ]).then(
+        ([{ default: Lenis }, { gsap }, { ScrollTrigger }, { SplitText }]) => {
+          if (done) return;
+          const lenis = new Lenis({
+            autoRaf: true,
+            anchors: true,
+            prevent: (el) => el.tagName === "DIALOG",
+          });
+          gsap.registerPlugin(ScrollTrigger, SplitText);
+          const ctx = gsap.context(() => {
+            gsap.utils.toArray<HTMLElement>("h2.reveal").forEach((el) => {
+              const split = new SplitText(el, { type: "words", tag: "span" });
+              gsap.from(split.words, {
+                opacity: 0,
+                y: 20,
+                stagger: 0.078,
+                duration: 0.56,
+                scrollTrigger: { trigger: el, start: "top 94%" },
+              });
+            });
+            gsap.utils.toArray<HTMLElement>(".reveal:not(h2)").forEach((el) =>
               gsap.from(el, {
                 y: 36,
                 opacity: 0,
@@ -146,30 +161,81 @@ export default function Home() {
                 scrollTrigger: { trigger: el, start: "top 96%" },
               }),
             );
-          gsap.from(".rail", {
-            scaleY: 0,
-            transformOrigin: "top",
-            scrollTrigger: {
-              trigger: ".steps",
-              start: "top 75%",
-              end: "bottom 60%",
-              scrub: true,
-            },
+            gsap.from(".rail", {
+              scaleY: 0,
+              transformOrigin: "top",
+              scrollTrigger: {
+                trigger: ".steps",
+                start: "top 75%",
+                end: "bottom 60%",
+                scrub: true,
+              },
+            });
           });
-        });
-        clean = () => {
-          ctx.revert();
-          lenis.destroy();
-        };
-      });
+          clean = () => {
+            ctx.revert();
+            lenis.destroy();
+          };
+        },
+      );
     return () => {
       done = true;
       clean();
       window.removeEventListener("scroll", scroll);
     };
-  }, []);
+  }, [paused]);
+  useEffect(() => {
+    if (paused || !matchMedia("(hover:hover) and (pointer:fine)").matches)
+      return;
+    const cursor = document.querySelector<HTMLElement>(".halo")!;
+    let last: HTMLElement | null = null;
+    function move(e: PointerEvent) {
+      const target = e.target as Element;
+      const el = target.closest<HTMLElement>(".pill,.round");
+      if (last && el !== last) last.style.removeProperty("translate");
+      last = el;
+      let x = e.clientX,
+        y = e.clientY;
+      if (el) {
+        const r = el.getBoundingClientRect();
+        const cx = r.left + r.width / 2,
+          cy = r.top + r.height / 2;
+        el.style.translate = (x - cx) * 0.13 + "px " + (y - cy) * 0.18 + "px";
+        x += (cx - x) * 0.34;
+        y += (cy - y) * 0.34;
+      }
+      cursor.style.translate = x + "px " + y + "px";
+      cursor.classList.toggle("link", !!target.closest("button,a"));
+      cursor.classList.toggle("preview", !!target.closest(".work"));
+      cursor.style.opacity = target.closest("dialog") ? "0" : "1";
+      document.documentElement.style.setProperty(
+        "--beam",
+        e.clientX + "px " + e.clientY + "px",
+      );
+    }
+    function hide() {
+      cursor.style.opacity = "0";
+    }
+    document.addEventListener("pointermove", move);
+    window.addEventListener("scroll", hide);
+    document.documentElement.addEventListener("pointerleave", hide);
+    return () => {
+      hide();
+      last?.style.removeProperty("translate");
+      document.removeEventListener("pointermove", move);
+      window.removeEventListener("scroll", hide);
+      document.documentElement.removeEventListener("pointerleave", hide);
+    };
+  }, [paused]);
   return (
     <main className={paused ? "paused" : ""}>
+      <div className="splash" aria-hidden inert>
+        <Logo />
+      </div>
+      <div className="meter" />
+      <div className="halo" aria-hidden>
+        <span>Ver projeto ↗</span>
+      </div>
       <header>
         <Logo />
         <nav className={open ? "opened" : ""}>
@@ -198,13 +264,17 @@ export default function Home() {
       </header>
       <section id="inicio">
         <Wave paused={paused} />
+        <div aria-hidden className="guide">
+          <i /> <i /> <i /> <i />
+        </div>
         <div className="intro">
           <small>Agência digital</small>
           <h1>
-            CRIAMOS O<br />
-            PRÓXIMO NÍVEL
+            <span>CRIAMOS</span> <span>O</span>
             <br />
-            <em>DO DIGITAL.</em>
+            <span>PRÓXIMO</span> <span>NÍVEL</span>
+            <br />
+            <em>DO</em> <em>DIGITAL.</em>
           </h1>
           <p>
             Unimos estratégia, design e tecnologia para transformar marcas em
@@ -284,40 +354,38 @@ export default function Home() {
                 const el = e.currentTarget,
                   r = el.getBoundingClientRect();
                 el.style.setProperty(
+                  "--rx",
+                  ((e.clientX - r.left) / r.width - 0.5) * 24 + "deg",
+                );
+                el.style.setProperty(
+                  "--ry",
+                  (0.5 - (e.clientY - r.top) / r.height) * 20 + "deg",
+                );
+                el.style.setProperty(
                   "--point",
                   e.clientX - r.x + "px " + (e.clientY - r.y) + "px",
                 );
               }}
             >
-              <Icon size={44} strokeWidth={1.3} />
+              <div className="cardHead">
+                <Icon size={19} />0{i + 1}
+              </div>
+              <div className="object">
+                <img
+                  alt=""
+                  width="740"
+                  height="500"
+                  loading="lazy"
+                  src={"/s" + i + ".webp"}
+                />
+              </div>
               <h3>{title}</h3>
               <p>{copy}</p>
             </article>
           ))}
         </div>
       </section>
-      <section id="projetos" className="block">
-        <small>02 / Portfólio conceitual</small>
-        <h2 className="reveal">
-          Projetos que <em>fazem ondas.</em>
-        </h2>
-        <div className="grid md:grid-cols-2 gap-6">
-          {projects.map(([title, category], i) => (
-            <button key={title} className="work reveal" onClick={() => show(i)}>
-              <div className={"art art" + i}>
-                <strong>{title}</strong>
-              </div>
-              <div className="flex items-center justify-between mt-5">
-                <div>
-                  <h3>{title}</h3>
-                  <p>{category}</p>
-                </div>
-                <ArrowUpRight />
-              </div>
-            </button>
-          ))}
-        </div>
-      </section>
+      <Portfolio paused={paused} show={show} />
       <section id="sobre" className="block grid md:grid-cols-2 gap-14">
         <div>
           <small>03 / Sobre a Clickwave</small>
@@ -343,6 +411,8 @@ export default function Home() {
           ))}
         </div>
       </section>
+      <Results paused={paused} />
+      <Globe paused={paused} />
       <section id="contato" className="block text-center">
         <h2 className="reveal">
           VAMOS CRIAR
@@ -355,16 +425,38 @@ export default function Home() {
       <footer>
         <div className="flex justify-between items-center">
           <Logo />
+          <button className="refs" onClick={() => show(-2)}>
+            Referências visuais <ArrowUpRight size={15} />
+          </button>
           <a className="round" aria-label="Voltar ao topo" href="#inicio">
             <ArrowUp />
           </a>
         </div>
-        <div className="big" aria-hidden>
-          CLICKWAVE
+        <div
+          className="metal"
+          aria-hidden
+          onPointerMove={(e) => {
+            if (paused) return;
+            const r = e.currentTarget.getBoundingClientRect();
+            e.currentTarget.style.setProperty(
+              "--shine",
+              (100 * (e.clientX - r.x)) / r.width + "%",
+            );
+          }}
+        >
+          <img
+            src="/chrome.webp"
+            loading="lazy"
+            width="3200"
+            height="350"
+            alt=""
+          />
         </div>
       </footer>
       <dialog
         ref={modal}
+        data-lenis-prevent=""
+        onClose={() => setProject(-1)}
         aria-labelledby="title"
         onClick={(e) => {
           if (e.target === modal.current) modal.current.close();
@@ -378,12 +470,14 @@ export default function Home() {
           >
             <X />
           </button>
-          {project >= 0 ? (
+          {project === -2 ? (
+            <References />
+          ) : project >= 0 ? (
             <>
               <small>Projeto conceitual</small>
               <h3 id="title">{projects[project][0]}</h3>
-              <div className={"art art" + project}>
-                <strong>{projects[project][0]}</strong>
+              <div className={"detail scene" + project}>
+                <Device index={project} paused={paused} />
               </div>
               <p>{projects[project][2]}</p>
               <button className="pill primary" onClick={() => show()}>

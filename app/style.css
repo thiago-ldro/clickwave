@@ -167,7 +167,13 @@ article svg,
 .wave:after {
   content: "";
   background:
-    linear-gradient(90deg, #020408 3%, #020408ee 26%, #020408bc 40%, transparent 62%),
+    linear-gradient(
+      90deg,
+      #020408 3%,
+      #020408ee 26%,
+      #020408bc 40%,
+      transparent 62%
+    ),
     linear-gradient(
       0deg,
       #020408 0%,
@@ -208,8 +214,7 @@ h1 {
   animation: intro 0.8s;
   letter-spacing: -0.062em;
 }
-em,
-.big {
+em {
   font-style: normal;
   background: linear-gradient(100deg, #135aff 2%, #188cff 51%, #47ebff);
   background-clip: text;
@@ -325,68 +330,6 @@ article:first-child,
 article:last-child {
   grid-column: span 3;
 }
-article svg {
-  margin-bottom: 64px;
-  transition: 0.5s;
-  filter: drop-shadow(0 0 16px #107aff80);
-}
-article:hover svg {
-  transform: perspective(200px) rotateY(35deg) scale(1.25);
-}
-.work {
-  text-align: left;
-}
-.art {
-  aspect-ratio: 1.43;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  border-radius: 20px;
-  perspective: 900px;
-}
-.art0 {
-  background:
-    radial-gradient(ellipse at 20% 15%, #cefff1, transparent 65%),
-    linear-gradient(150deg, #4dffcb, #004239);
-}
-.art strong {
-  transition: 0.65s;
-}
-.art0 strong {
-  display: block;
-  width: 63%;
-  aspect-ratio: 1.65;
-  border-radius: 1.5vw;
-  padding: 5%;
-  background:
-    repeating-radial-gradient(
-      ellipse at 100% 110%,
-      transparent 0 5px,
-      #49f9e94d 6px 7px
-    ),
-    linear-gradient(125deg, #030d16, #066357);
-  transform: rotateY(24deg) rotateZ(-17deg);
-  box-shadow: 0 36px 50px #00291fcc;
-  font-size: 2vw;
-}
-.art1 {
-  background: repeating-linear-gradient(
-    115deg,
-    #31251e 0%,
-    #ac8e71 17%,
-    #f6e5cf 18%,
-    #e0cbb4 25%
-  );
-  color: white;
-}
-.art1 strong {
-  font: normal 8vw Georgia;
-  letter-spacing: -0.08em;
-  text-shadow: 0 5px 20px #0005;
-}
-.work:hover strong {
-  transform: scale(1.12);
-}
 .steps {
   position: relative;
   border-left: 1px solid var(--line);
@@ -416,13 +359,6 @@ article:hover svg {
 }
 footer {
   padding-bottom: 0;
-}
-.big {
-  font-weight: 800;
-  font-size: 16.3vw;
-  line-height: 1.2;
-  letter-spacing: -0.075em;
-  background-image: linear-gradient(#cddfff, #0b172c);
 }
 dialog {
   margin: auto;
@@ -458,9 +394,6 @@ dialog p {
 dialog button.primary {
   margin-top: 22px;
   width: 100%;
-}
-dialog .art strong {
-  font-size: 26px;
 }
 label {
   display: block;
@@ -596,12 +529,6 @@ textarea {
   }
   #contato h2 {
     font-size: 9vw;
-  }
-  .art0 strong {
-    font-size: 5vw;
-  }
-  .art1 strong {
-    font-size: 17vw;
   }
   .step {
     padding-left: 25px;

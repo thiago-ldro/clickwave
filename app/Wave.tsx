@@ -97,22 +97,71 @@ export default function Wave({ paused }: { paused: boolean }) {
           map: { value: tex },
           time: { value: 0 },
           mouse: { value: new T.Vector2() },
+          travel: { value: 0 },
         },
         vertexShader:
           "varying vec2 v; void main(){v=uv;gl_Position=vec4(position,1.);}",
         fragmentShader: `
-       varying vec2 v; uniform sampler2D map; uniform float time; uniform vec2 mouse;
+       varying vec2 v; uniform sampler2D map; uniform float time; uniform vec2 mouse;uniform float travel;
        void main(){
           vec2 p=v; float t=time;
+          vec2 delta=p-vec2(mouse.x+.5,.5-mouse.y);
+          float local=exp(-dot(delta,delta)*36.);
+          p+=delta*.21*local;
+          p.y+=travel*(.13*sin(7.*p.x+t)+.06);
           p.y+=.016*sin(v.x*9.+t)+.008*cos(v.x*19.+v.y*5.-t)+.026*mouse.y;
           p.x+=.009*sin(v.y*11.-t*.7)+.02*mouse.x;
           vec4 color=texture2D(map,p);
           color.rgb*=1.+.22*sin(30.*p.x-14.*p.y-t*3.);
+          float beam=pow(max(0.,cos(6.283*(v.x-.16*v.y)-t*2.4)),28.);
+          float gloss=smoothstep(.45,.94,color.b)*(.34*beam+.25*local);
+          color.rgb+=vec3(.83,.94,1.)*gloss;
+          color.rgb+=vec3(.09,.21,.34)*local*color.a;
           gl_FragColor=vec4(color.rgb*sqrt(color.a),color.a);
        }`,
       });
       const geo = new T.PlaneGeometry(2, 2);
       scene.add(new T.Mesh(geo, mat));
+      // Suspended droplets projected through a perspective divide, with depth parallax.
+      const count = innerWidth < 700 ? 1400 : 3400;
+      const positions = new Float32Array(count * 3);
+      for (let i = 0; i < count; i++) {
+        positions[3 * i] = Math.random();
+        positions[3 * i + 1] = Math.random();
+        positions[3 * i + 2] = Math.random();
+      }
+      const spray = new T.BufferGeometry();
+      spray.setAttribute("position", new T.BufferAttribute(positions, 3));
+      const shine = new T.ShaderMaterial({
+        uniforms: mat.uniforms,
+        transparent: true,
+        depthTest: false,
+        blending: T.AdditiveBlending,
+        vertexShader: `
+         uniform float time,travel;uniform vec2 mouse; varying float intensity;
+         void main(){
+           float depth=.75+.5*position.z;
+           float x=fract(position.x+.019*time/depth);
+           float y=.125+.62*smoothstep(.33,.78,x)-.16*smoothstep(.78,1.,x);
+           y+=(position.y-.5)*(.34+.5*position.z)+.03*sin(time+12.*x);
+           y-=travel*(.13*sin(7.*x+time)+.06);
+           vec2 q=vec2(x,y);
+           vec2 dir=q-vec2(mouse.x+.5,.5-mouse.y);
+           q+=dir*.84*exp(-40.*dot(dir,dir));
+           q+=vec2(mouse.x,-mouse.y)*.053*(depth-1.);
+           intensity=smoothstep(.36,.7,x)*(.48+.45*sin(time*3.+position.z*120.));
+           gl_Position=vec4((q*2.-1.)/depth,0.,1.);
+           gl_PointSize=(1.7+4.*pow(position.y,9.))/depth;
+         }`,
+        fragmentShader: `varying float intensity;
+         void main(){
+           float a=1.-smoothstep(.07,.5,distance(gl_PointCoord,vec2(.5)));
+           gl_FragColor=vec4(.27,.68,1.,a*intensity);
+         }`,
+      });
+      const particles = new T.Points(spray, shine);
+      particles.frustumCulled = false;
+      scene.add(particles);
       const target = new T.Vector2();
       function move(e: PointerEvent) {
         target.set(e.clientX / innerWidth - 0.5, e.clientY / innerHeight - 0.5);
@@ -131,6 +180,7 @@ export default function Wave({ paused }: { paused: boolean }) {
         mat.uniforms.time.value += Math.min(50, now - last) * 0.00055;
         last = now;
         mat.uniforms.mouse.value.lerp(target, 0.06);
+        mat.uniforms.travel.value = Math.min(1, scrollY / innerHeight);
         renderer.render(scene, cam);
         src.style.opacity = "0";
       }
@@ -139,6 +189,8 @@ export default function Wave({ paused }: { paused: boolean }) {
       cleanup = () => {
         cancelAnimationFrame(frame);
         window.removeEventListener("pointermove", move);
+        spray.dispose();
+        shine.dispose();
         geo.dispose();
         mat.dispose();
         tex.dispose();
