@@ -167,7 +167,7 @@ article svg,
 .wave:after {
   content: "";
   background:
-    linear-gradient(90deg, #020408 3%, #020408ee 20%, transparent 61%),
+    linear-gradient(90deg, #020408 3%, #020408ee 26%, #020408bc 40%, transparent 62%),
     linear-gradient(
       0deg,
       #020408 0%,

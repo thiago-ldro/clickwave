@@ -28,7 +28,7 @@ function surface(c: HTMLCanvasElement) {
       f = rand(),
       w = rand(),
       d = noise();
-    const crest = 1130 + 350 * s + 35 * Math.sin(s * 13) + d * 26;
+    const crest = 1200 + 330 * s + 35 * Math.sin(s * 13) + d * 26;
     const top = 193 + 340 * s ** 1.6 + 33 * Math.sin(s * 8) + noise() * 20;
     const start = 826 + 190 * s + noise() * 66;
     const light = rand() ** 4;
@@ -108,7 +108,7 @@ export default function Wave({ paused }: { paused: boolean }) {
           p.x+=.009*sin(v.y*11.-t*.7)+.02*mouse.x;
           vec4 color=texture2D(map,p);
           color.rgb*=1.+.22*sin(30.*p.x-14.*p.y-t*3.);
-          gl_FragColor=color;
+          gl_FragColor=vec4(color.rgb*sqrt(color.a),color.a);
        }`,
       });
       const geo = new T.PlaneGeometry(2, 2);
