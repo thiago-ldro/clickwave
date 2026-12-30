@@ -1,0 +1,615 @@
+@import "tailwindcss";
+:root {
+  --pad: 6.25vw;
+  --line: #ffffff24;
+  --blue: #1677ff;
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  background: #030509;
+  color: #f7f9ff;
+  font:
+    500 16px "Manrope Variable",
+    sans-serif;
+}
+main {
+  overflow: clip;
+}
+button,
+a {
+  cursor: pointer;
+}
+header,
+nav,
+.logo,
+.pill,
+.actions,
+.controls,
+.controls button,
+.controls a,
+.bars,
+small,
+.round,
+.ticker,
+.ticker div,
+.ticker span {
+  display: flex;
+  align-items: center;
+}
+header,
+.controls {
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 var(--pad);
+}
+header {
+  height: 100px;
+  position: fixed;
+  top: 0;
+  z-index: 5;
+  transition: 0.3s;
+}
+header.scrolled {
+  height: 74px;
+  background: #030509dc;
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+}
+.logo {
+  font-size: clamp(20px, 1.7vw, 32px);
+  letter-spacing: -0.055em;
+  font-weight: 850;
+  gap: 9px;
+  line-height: 1;
+}
+.logo svg {
+  color: #1678ff;
+  width: 1.83em;
+  animation: intro 0.7s;
+}
+nav {
+  gap: clamp(26px, 3vw, 65px);
+  font-size: 14px;
+  color: #adb4c3;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+nav a {
+  position: relative;
+  transition: 0.2s;
+}
+nav a:hover,
+.active {
+  color: white;
+}
+.active:before {
+  content: "";
+  background: var(--blue);
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  left: -13px;
+  top: 42%;
+  box-shadow: 0 0 10px #0077ff;
+}
+.pill,
+.round {
+  border: 1px solid #ffffff45;
+  border-radius: 99px;
+  justify-content: center;
+  background: #050b1680;
+  transition: 0.3s;
+}
+.pill {
+  font-size: 15px;
+  gap: 22px;
+  padding: 0 26px;
+  height: 56px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pill svg {
+  width: 19px;
+}
+.talk {
+  height: 46px;
+  font-size: 14px;
+  padding: 0 21px;
+  gap: 16px;
+}
+.talk svg,
+article svg,
+.step span {
+  color: #418dff;
+}
+.primary {
+  background: linear-gradient(105deg, #0659fb, #107bff);
+  box-shadow: 0 5px 35px #005aff42;
+  border-color: #4495ff80;
+}
+.pill:hover,
+.round:hover {
+  transform: translateY(-3px);
+  border-color: #6cbcff;
+  box-shadow: 0 0 26px #005aff55;
+}
+.hamb {
+  display: none;
+}
+#inicio {
+  min-height: max(730px, 100svh);
+  position: relative;
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+  padding: 125px var(--pad) 105px;
+  background:
+    radial-gradient(ellipse at 82% 48%, #02153a, transparent 53%), #020408;
+}
+.wave,
+.wave canvas,
+.wave:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.wave {
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 32% 35% at 80% 42%, #0046b84d, transparent),
+    radial-gradient(ellipse 35% 20% at 60% 69%, #003d9e4d, transparent);
+}
+.wave:after {
+  content: "";
+  background:
+    linear-gradient(90deg, #020408 3%, #020408ee 20%, transparent 61%),
+    linear-gradient(
+      0deg,
+      #020408 0%,
+      transparent 22%,
+      transparent 87%,
+      #020408 100%
+    );
+}
+small,
+.controls {
+  font: 500 11px monospace;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+small {
+  gap: 14px;
+  color: #88b9ff;
+  font-size: 12px;
+}
+small:before {
+  content: "";
+  width: 38px;
+  height: 2px;
+  background: #1d82ff;
+  box-shadow: 0 0 14px #056eff;
+}
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.06em;
+}
+h1 {
+  font-size: clamp(62px, min(6.66vw, 11.45vh), 155px);
+  margin: 29px 0 26px;
+  line-height: 1.06;
+  animation: intro 0.8s;
+  letter-spacing: -0.062em;
+}
+em,
+.big {
+  font-style: normal;
+  background: linear-gradient(100deg, #135aff 2%, #188cff 51%, #47ebff);
+  background-clip: text;
+  color: transparent;
+}
+p {
+  line-height: 1.6;
+  color: #aab4c5;
+  max-width: 50ch;
+}
+.intro p {
+  font-size: clamp(17px, 1.29vw, 24px);
+  max-width: 28em;
+  color: #bdc6d6;
+}
+.actions {
+  margin-top: 35px;
+  gap: 16px;
+}
+.controls {
+  position: absolute;
+  bottom: 4.6%;
+  left: 0;
+  color: #a1abba;
+}
+.controls a,
+.controls button {
+  gap: 14px;
+}
+.controls a svg {
+  color: #73a9ff;
+}
+.round {
+  width: 42px;
+  height: 42px;
+  color: white;
+}
+.bars {
+  gap: 3px;
+}
+.bars i {
+  width: 2px;
+  background: #2389ff;
+  animation: beat 0.85s alternate infinite;
+}
+@keyframes beat {
+  to {
+    transform: scaleY(0.22);
+  }
+}
+@keyframes intro {
+  from {
+    opacity: 0.1;
+    transform: translateY(15px);
+  }
+}
+.ticker {
+  border-block: 1px solid var(--line);
+  padding: 28px 0;
+  background: #070a10;
+}
+.ticker div {
+  animation: slide 34s linear infinite;
+  flex: none;
+}
+.ticker span {
+  gap: 3vw;
+  padding-left: 3vw;
+  font: 600 1.65vw "Space Grotesk Variable";
+  text-transform: uppercase;
+  color: #cad2df;
+}
+.ticker b {
+  color: var(--blue);
+}
+@keyframes slide {
+  to {
+    transform: translateX(-100%);
+  }
+}
+.paused * {
+  animation-play-state: paused !important;
+}
+.block,
+footer {
+  padding: 8vw var(--pad);
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 48px;
+}
+h2 {
+  font-size: clamp(44px, 5.2vw, 110px);
+  margin: 32px 0 56px;
+}
+h3 {
+  font-size: clamp(24px, 2vw, 40px);
+  letter-spacing: -0.04em;
+  margin-bottom: 12px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 14px;
+}
+article {
+  grid-column: span 2;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 2.5vw;
+  background:
+    radial-gradient(300px at var(--point, 0 0), #1052ac25, transparent), #080c14;
+}
+article:first-child,
+article:last-child {
+  grid-column: span 3;
+}
+article svg {
+  margin-bottom: 64px;
+  transition: 0.5s;
+  filter: drop-shadow(0 0 16px #107aff80);
+}
+article:hover svg {
+  transform: perspective(200px) rotateY(35deg) scale(1.25);
+}
+.work {
+  text-align: left;
+}
+.art {
+  aspect-ratio: 1.43;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 20px;
+  perspective: 900px;
+}
+.art0 {
+  background:
+    radial-gradient(ellipse at 20% 15%, #cefff1, transparent 65%),
+    linear-gradient(150deg, #4dffcb, #004239);
+}
+.art strong {
+  transition: 0.65s;
+}
+.art0 strong {
+  display: block;
+  width: 63%;
+  aspect-ratio: 1.65;
+  border-radius: 1.5vw;
+  padding: 5%;
+  background:
+    repeating-radial-gradient(
+      ellipse at 100% 110%,
+      transparent 0 5px,
+      #49f9e94d 6px 7px
+    ),
+    linear-gradient(125deg, #030d16, #066357);
+  transform: rotateY(24deg) rotateZ(-17deg);
+  box-shadow: 0 36px 50px #00291fcc;
+  font-size: 2vw;
+}
+.art1 {
+  background: repeating-linear-gradient(
+    115deg,
+    #31251e 0%,
+    #ac8e71 17%,
+    #f6e5cf 18%,
+    #e0cbb4 25%
+  );
+  color: white;
+}
+.art1 strong {
+  font: normal 8vw Georgia;
+  letter-spacing: -0.08em;
+  text-shadow: 0 5px 20px #0005;
+}
+.work:hover strong {
+  transform: scale(1.12);
+}
+.steps {
+  position: relative;
+  border-left: 1px solid var(--line);
+}
+.rail {
+  position: absolute;
+  inset: 0 auto 0 -1px;
+  width: 2px;
+  background: var(--blue);
+  box-shadow: 0 0 12px var(--blue);
+}
+.step {
+  padding: 12px 0 22px 40px;
+}
+.step span {
+  font: 14px monospace;
+  margin-right: 16px;
+}
+#contato {
+  background: radial-gradient(ellipse at bottom, #024ac5, transparent 68%);
+}
+#contato h2 {
+  font-size: 7vw;
+}
+#contato button {
+  margin: auto;
+}
+footer {
+  padding-bottom: 0;
+}
+.big {
+  font-weight: 800;
+  font-size: 16.3vw;
+  line-height: 1.2;
+  letter-spacing: -0.075em;
+  background-image: linear-gradient(#cddfff, #0b172c);
+}
+dialog {
+  margin: auto;
+  background: #090f19;
+  width: min(92%, 490px);
+  border: 1px solid var(--line);
+  border-radius: 25px;
+  color: white;
+}
+dialog::backdrop {
+  background: #01050ccc;
+  backdrop-filter: blur(10px);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.inner {
+  padding: 36px 28px;
+}
+.close {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+}
+dialog h3 {
+  margin: 32px 0;
+  font-size: 32px;
+}
+dialog p {
+  font-size: 14px;
+  margin-top: 15px;
+}
+dialog button.primary {
+  margin-top: 22px;
+  width: 100%;
+}
+dialog .art strong {
+  font-size: 26px;
+}
+label {
+  display: block;
+  font-size: 14px;
+  margin-top: 15px;
+}
+input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  border: 1px solid var(--line);
+  background: #121b28;
+  padding: 13px;
+  border-radius: 10px;
+  font-size: 16px;
+}
+@media (max-width: 980px) {
+  nav {
+    display: none;
+  }
+  .hamb {
+    display: block;
+  }
+  .talk {
+    margin-left: auto;
+    margin-right: 18px;
+  }
+  .opened {
+    display: grid;
+    top: 100%;
+    background: #060c16;
+    width: 90%;
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+  }
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .cards article {
+    grid-column: span 1;
+    padding: 28px;
+  }
+  .wave:after {
+    background: linear-gradient(
+      90deg,
+      #020408 0%,
+      #020408cc 40%,
+      transparent 90%
+    );
+  }
+}
+@media (max-width: 700px) {
+  header {
+    height: 76px;
+  }
+  .logo {
+    font-size: 18px;
+  }
+  .talk {
+    display: none;
+  }
+  #inicio {
+    padding: 124px var(--pad) 265px;
+    align-items: flex-start;
+    min-height: 100svh;
+    overflow: hidden;
+  }
+  h1 {
+    font-size: 11.55vw;
+    margin: 23px 0;
+    line-height: 1.055;
+  }
+  small {
+    font-size: 10px;
+  }
+  .intro p {
+    font-size: 15px;
+  }
+  .actions {
+    gap: 9px;
+    margin-top: 25px;
+  }
+  .pill {
+    font-size: clamp(11px, 3.15vw, 15px);
+    padding: 0 3.4vw;
+    gap: 2vw;
+    height: 48px;
+  }
+  .pill svg {
+    width: 16px;
+  }
+  .wave {
+    inset: auto -7% 0 auto;
+    width: 167%;
+    height: min(47%, 420px);
+  }
+  .wave:after {
+    background: linear-gradient(
+      #020408 0%,
+      transparent 30%,
+      transparent 70%,
+      #020408
+    );
+  }
+  .controls {
+    font-size: 9px;
+    bottom: 24px;
+  }
+  .bars i:nth-child(odd) {
+    display: none;
+  }
+  .ticker span {
+    font-size: 18px;
+    gap: 24px;
+    padding-left: 24px;
+  }
+  .block,
+  footer {
+    padding-top: 75px;
+  }
+  .block {
+    padding-bottom: 75px;
+  }
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  h2 {
+    margin: 24px 0 35px;
+    font-size: 10.7vw;
+  }
+  #contato h2 {
+    font-size: 9vw;
+  }
+  .art0 strong {
+    font-size: 5vw;
+  }
+  .art1 strong {
+    font-size: 17vw;
+  }
+  .step {
+    padding-left: 25px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
