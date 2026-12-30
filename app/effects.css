@@ -680,7 +680,7 @@ main:not(.paused) article:hover img {
   }
 }
 @media (max-width: 700px) {
-  #inicio {
+  .opening {
     background: #020408;
   }
   #contato {
@@ -699,7 +699,7 @@ main:not(.paused) article:hover img {
   }
 }
 @media (min-width: 701px) and (max-height: 725px) {
-  #inicio {
+  .opening {
     padding-top: 146px;
   }
 }

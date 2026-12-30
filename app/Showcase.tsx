@@ -215,6 +215,14 @@ export function References() {
       <small>Design da CLICKWAVE</small>
       <h3 id="title">Referências visuais</h3>
       {[
+        ["Active Theory", "O túnel de partículas na transição da abertura."],
+        ["Lusion", "Movimento e luz na superfície da onda."],
+        ["Bruno Simon", "Interações escondidas no terminal WAVE."],
+        ["Spline", "Geometria arredondada e movimentos do mascote."],
+        ["Nothing", "Detalhes de LED no visor do Wave."],
+        ["Porsche", "Escolha de componentes no simulador de projeto."],
+        ["Resend", "Hierarquia e contraste no painel de automação."],
+        ["Raycast", "Comandos rápidos e respostas visuais."],
         ["Apple", "Vidro translúcido, reflexos e acabamento dos dispositivos."],
         [
           "Linear",

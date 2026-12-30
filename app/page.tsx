@@ -16,9 +16,14 @@ import {
   PanelsTopLeft,
   Mouse,
 } from "lucide-react";
+import { Robot } from "./Robot";
+import { Tools, Console } from "./Controls";
+
 import { Globe } from "./Globe";
 import { Device, Portfolio, Results, References, projects } from "./Showcase";
 import "./effects.css";
+import { Automation, Compare, Quote, Ecosystem, Testimonials } from "./Studio";
+import "./lab.css";
 import Wave from "./Wave";
 
 const nav = ["Início", "Soluções", "Projetos", "Sobre", "Contato"];
@@ -71,12 +76,15 @@ const steps = [
     "Acompanhamos o uso e ajustamos as próximas ações com base nos dados.",
   ],
 ];
-const phone = process.env.NEXT_PUBLIC_WHATSAPP?.replace(/\D/g, "") || "";
+const phone =
+  process.env.NEXT_PUBLIC_WHATSAPP?.replace(/\D/g, "") || "5588997820119";
 function Logo() {
   return (
     <a className="logo" href="#inicio">
       <svg viewBox="0 0 54 40" width="44" fill="currentColor" aria-hidden>
-        <path d="M0 23Q15 -8 33 5Q23 4 15 15Q9 23 0 23M1 31C22 28 17 0 50 10C26 8 30 40 1 31M18 36C35 32 33 12 54 14Q41 42 18 36" />
+        <path d="M0 23Q15 -8 33 5Q23 4 15 15Q9 23 0 23" />
+        <path d="M1 31C22 28 17 0 50 10C26 8 30 40 1 31" />
+        <path d="M18 36C35 32 33 12 54 14Q41 42 18 36" />
       </svg>
       CLICKWAVE
     </a>
@@ -89,6 +97,7 @@ export default function Home() {
   const modal = useRef<HTMLDialogElement>(null);
   const [project, setProject] = useState(-1);
   function show(index = -1) {
+    setOpen(false);
     setProject(index);
     modal.current?.showModal();
   }
@@ -99,6 +108,33 @@ export default function Home() {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     function scroll() {
+      const gate = document.querySelector<HTMLElement>(".gate")!;
+      const f =
+        paused || gate.classList.contains("flat")
+          ? 0
+          : Math.min(
+              1,
+              Math.max(
+                0,
+                Math.max(
+                  0,
+                  scrollY -
+                    Math.max(
+                      0,
+                      gate.firstElementChild!.clientHeight - innerHeight,
+                    ),
+                ) /
+                  Math.max(
+                    1,
+                    gate.offsetHeight - gate.firstElementChild!.clientHeight,
+                  ),
+              ),
+            );
+      gate.style.setProperty("--portal", String(f));
+      gate.classList.toggle("tunneling", f > 0.53);
+      gate.style.setProperty("--fade", String(Math.max(0, 1 - f * 1.85)));
+      gate.style.setProperty("--exit", String(Math.min(1, 1.5 - f)));
+      gate.style.setProperty("--zoom", String(1 + f * 0.24));
       document.documentElement.style.setProperty(
         "--progress",
         String(
@@ -125,6 +161,7 @@ export default function Home() {
     }
     scroll();
     window.addEventListener("scroll", scroll);
+    window.addEventListener("resize", scroll);
     let done = false,
       clean = () => {};
     if (!reduced && !paused)
@@ -182,6 +219,7 @@ export default function Home() {
       done = true;
       clean();
       window.removeEventListener("scroll", scroll);
+      window.removeEventListener("resize", scroll);
     };
   }, [paused]);
   useEffect(() => {
@@ -249,7 +287,13 @@ export default function Home() {
               {label}
             </a>
           ))}
+          {open && (
+            <a href="#orcamento" onClick={() => setOpen(false)}>
+              Orçamento
+            </a>
+          )}
         </nav>
+        <Tools />
         <button className="pill talk" onClick={() => show()}>
           Vamos conversar <ArrowUpRight />
         </button>
@@ -262,63 +306,67 @@ export default function Home() {
           {open ? <X /> : <Menu />}
         </button>
       </header>
-      <section id="inicio">
-        <Wave paused={paused} />
-        <div aria-hidden className="guide">
-          <i /> <i /> <i /> <i />
-        </div>
-        <div className="intro">
-          <small>Agência digital</small>
-          <h1>
-            <span>CRIAMOS</span> <span>O</span>
-            <br />
-            <span>PRÓXIMO</span> <span>NÍVEL</span>
-            <br />
-            <em>DO</em> <em>DIGITAL.</em>
-          </h1>
-          <p>
-            Unimos estratégia, design e tecnologia para transformar marcas em
-            experiências digitais que geram resultados.
-          </p>
-          <div className="actions">
-            <button className="pill primary" onClick={() => show()}>
-              Iniciar um projeto <ArrowUpRight />
-            </button>
-            <a className="pill" href="#projetos">
-              Explorar projetos <ArrowDown />
-            </a>
+      <div className="gate" id="inicio">
+        <section className="opening">
+          <Wave paused={paused} />
+          <Robot paused={paused} />
+          <div aria-hidden className="guide">
+            <i /> <i /> <i /> <i />
           </div>
-        </div>
-        <div className="controls">
-          <a href="#solucoes">
-            <Mouse size={20} strokeWidth={1.5} />
-            Role para explorar
-          </a>
-          <button
-            onClick={() => setPaused(!paused)}
-            aria-label={paused ? "Ativar animações" : "Pausar animações"}
-          >
-            <span className="bars">
-              {Array.from({ length: 27 }, (_, i) => (
-                <i
-                  key={i}
-                  style={{
-                    height:
-                      4 +
-                      Math.round(
-                        Math.abs(Math.sin(i * 44 + 1) * Math.cos(i * 0.3)) * 20,
-                      ),
-                    animationDelay: (-i * 170) / 1000 + "s",
-                  }}
-                />
-              ))}
-            </span>
-            <span className="round">
-              {paused ? <Play size={14} /> : <Pause size={14} />}
-            </span>
-          </button>
-        </div>
-      </section>
+          <div className="intro">
+            <small>Agência digital</small>
+            <h1>
+              <span>CRIAMOS</span> <span>O</span>
+              <br />
+              <span>PRÓXIMO</span> <span>NÍVEL</span>
+              <br />
+              <em>DO</em> <em>DIGITAL.</em>
+            </h1>
+            <p>
+              Unimos estratégia, design e tecnologia para transformar marcas em
+              experiências digitais que geram resultados.
+            </p>
+            <div className="actions">
+              <a className="pill primary" href="#orcamento">
+                Iniciar um projeto <ArrowUpRight />
+              </a>
+              <a className="pill" href="#projetos">
+                Explorar projetos <ArrowDown />
+              </a>
+            </div>
+          </div>
+          <div className="controls">
+            <a href="#solucoes">
+              <Mouse size={20} strokeWidth={1.5} />
+              Role para explorar
+            </a>
+            <button
+              onClick={() => setPaused(!paused)}
+              aria-label={paused ? "Ativar animações" : "Pausar animações"}
+            >
+              <span className="bars">
+                {Array.from({ length: 27 }, (_, i) => (
+                  <i
+                    key={i}
+                    style={{
+                      height:
+                        4 +
+                        Math.round(
+                          Math.abs(Math.sin(i * 44 + 1) * Math.cos(i * 0.3)) *
+                            20,
+                        ),
+                      animationDelay: (-i * 170) / 1000 + "s",
+                    }}
+                  />
+                ))}
+              </span>
+              <span className="round">
+                {paused ? <Play size={14} /> : <Pause size={14} />}
+              </span>
+            </button>
+          </div>
+        </section>
+      </div>
       <div className="ticker">
         {[0, 1].map((i) => (
           <div key={i} aria-hidden={!!i}>
@@ -385,7 +433,9 @@ export default function Home() {
           ))}
         </div>
       </section>
+      <Automation paused={paused} />
       <Portfolio paused={paused} show={show} />
+      <Compare />
       <section id="sobre" className="block grid md:grid-cols-2 gap-14">
         <div>
           <small>03 / Sobre a Clickwave</small>
@@ -411,8 +461,11 @@ export default function Home() {
           ))}
         </div>
       </section>
+      <Ecosystem />
       <Results paused={paused} />
+      <Testimonials />
       <Globe paused={paused} />
+      <Quote phone={phone} />
       <section id="contato" className="block text-center">
         <h2 className="reveal">
           VAMOS CRIAR
@@ -428,6 +481,7 @@ export default function Home() {
           <button className="refs" onClick={() => show(-2)}>
             Referências visuais <ArrowUpRight size={15} />
           </button>
+          <Console paused={paused} />
           <a className="round" aria-label="Voltar ao topo" href="#inicio">
             <ArrowUp />
           </a>
@@ -535,12 +589,6 @@ export default function Home() {
                     maxLength={900}
                   />
                 </label>
-                {!phone && (
-                  <p>
-                    Escolha o contato da CLICKWAVE no WhatsApp para enviar o
-                    pedido.
-                  </p>
-                )}
                 <button className="pill primary">
                   Continuar no WhatsApp <ArrowUpRight />
                 </button>

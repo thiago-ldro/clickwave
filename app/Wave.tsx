@@ -85,7 +85,10 @@ export default function Wave({ paused }: { paused: boolean }) {
     surface(src);
     let disposed = false,
       cleanup = () => {};
-    if (!canvas.getContext("webgl2")) return;
+    if (!canvas.getContext("webgl2")) {
+      canvas.closest(".gate")?.classList.add("flat");
+      return;
+    }
     import("three").then((T) => {
       if (disposed) return;
       const renderer = new T.WebGLRenderer({ canvas, alpha: true });
@@ -94,6 +97,7 @@ export default function Wave({ paused }: { paused: boolean }) {
       const tex = new T.CanvasTexture(src);
       const mat = new T.ShaderMaterial({
         uniforms: {
+          aspect: { value: 1 },
           map: { value: tex },
           time: { value: 0 },
           mouse: { value: new T.Vector2() },
@@ -102,7 +106,7 @@ export default function Wave({ paused }: { paused: boolean }) {
         vertexShader:
           "varying vec2 v; void main(){v=uv;gl_Position=vec4(position,1.);}",
         fragmentShader: `
-       varying vec2 v; uniform sampler2D map; uniform float time; uniform vec2 mouse;uniform float travel;
+       varying vec2 v; uniform sampler2D map; uniform float time; uniform vec2 mouse;uniform float travel,aspect;
        void main(){
           vec2 p=v; float t=time;
           vec2 delta=p-vec2(mouse.x+.5,.5-mouse.y);
@@ -111,7 +115,17 @@ export default function Wave({ paused }: { paused: boolean }) {
           p.y+=travel*(.13*sin(7.*p.x+t)+.06);
           p.y+=.016*sin(v.x*9.+t)+.008*cos(v.x*19.+v.y*5.-t)+.026*mouse.y;
           p.x+=.009*sin(v.y*11.-t*.7)+.02*mouse.x;
+          float warp=smoothstep(.06,.85,travel);
+          vec2 center=mix(vec2(.74,.55),vec2(.5),warp);
+          vec2 uv=(v-center)*vec2(aspect,1.);
+          float radius=length(uv);
+          float polar=atan(uv.y,uv.x)/6.283;
+          vec2 tunnel=vec2(fract(polar+.14*log(.01+radius)+.08*t),
+             fract(.045/(radius+.045)+travel*2.+.06*t));
           vec4 color=texture2D(map,p);
+          vec4 light=texture2D(map,vec2(.56+.4*tunnel.x,.2+.59*tunnel.y));
+          float ring=exp(-abs(radius-.24)*13.);
+          color=mix(color,light*.58+vec4(.01,.18,.55,.58)*ring,warp);
           color.rgb*=1.+.22*sin(30.*p.x-14.*p.y-t*3.);
           float beam=pow(max(0.,cos(6.283*(v.x-.16*v.y)-t*2.4)),28.);
           float gloss=smoothstep(.45,.94,color.b)*(.34*beam+.25*local);
@@ -138,7 +152,7 @@ export default function Wave({ paused }: { paused: boolean }) {
         depthTest: false,
         blending: T.AdditiveBlending,
         vertexShader: `
-         uniform float time,travel;uniform vec2 mouse; varying float intensity;
+         uniform float time,travel,aspect;uniform vec2 mouse; varying float intensity;
          void main(){
            float depth=.75+.5*position.z;
            float x=fract(position.x+.019*time/depth);
@@ -151,7 +165,13 @@ export default function Wave({ paused }: { paused: boolean }) {
            q+=vec2(mouse.x,-mouse.y)*.053*(depth-1.);
            intensity=smoothstep(.36,.7,x)*(.48+.45*sin(time*3.+position.z*120.));
            gl_Position=vec4((q*2.-1.)/depth,0.,1.);
-           gl_PointSize=(1.7+4.*pow(position.y,9.))/depth;
+           float warp=smoothstep(.05,.72,travel);
+           float a=position.x*6.283+travel*1.8+position.y;
+           float z=fract(position.z-1.7*travel-.09*time);
+           vec2 ring=vec2(cos(a)/aspect,sin(a))*(.09+position.y*.13)/(.07+z);
+           gl_Position.xy=mix(gl_Position.xy,ring,warp);
+           intensity=mix(intensity,(1.-z)*.94,warp);
+           gl_PointSize=mix((1.7+4.*pow(position.y,9.))/depth,1.+.65/(z+.08),warp);
          }`,
         fragmentShader: `varying float intensity;
          void main(){
@@ -162,11 +182,16 @@ export default function Wave({ paused }: { paused: boolean }) {
       const particles = new T.Points(spray, shine);
       particles.frustumCulled = false;
       scene.add(particles);
+      const gate = canvas.closest<HTMLElement>(".gate")!;
       const target = new T.Vector2();
       function move(e: PointerEvent) {
         target.set(e.clientX / innerWidth - 0.5, e.clientY / innerHeight - 0.5);
       }
-      renderer.setSize(src.width, src.height, false);
+      renderer.setSize(
+        innerWidth < 700 ? 1152 : 1792,
+        innerWidth < 700 ? 720 : 1120,
+        false,
+      );
       let frame = 0,
         last = 0;
       function draw(now: number) {
@@ -177,10 +202,14 @@ export default function Wave({ paused }: { paused: boolean }) {
           canvas.getBoundingClientRect().bottom < 0
         )
           return;
+        mat.uniforms.aspect.value =
+          canvas.clientWidth / Math.max(1, canvas.clientHeight);
         mat.uniforms.time.value += Math.min(50, now - last) * 0.00055;
         last = now;
         mat.uniforms.mouse.value.lerp(target, 0.06);
-        mat.uniforms.travel.value = Math.min(1, scrollY / innerHeight);
+        mat.uniforms.travel.value = stopped.current
+          ? 0
+          : Number(gate.style.getPropertyValue("--portal"));
         renderer.render(scene, cam);
         src.style.opacity = "0";
       }

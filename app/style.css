@@ -139,7 +139,7 @@ article svg,
 .hamb {
   display: none;
 }
-#inicio {
+.opening {
   min-height: max(730px, 100svh);
   position: relative;
   display: flex;
@@ -458,7 +458,7 @@ textarea {
   .talk {
     display: none;
   }
-  #inicio {
+  .opening {
     padding: 124px var(--pad) 265px;
     align-items: flex-start;
     min-height: 100svh;

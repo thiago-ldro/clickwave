@@ -7,7 +7,7 @@ Use Node 24 e execute `npm ci` e `npm run dev`. Para verificar a versão de prod
 ## Conteúdo e configuração
 
 - Em `app/page.tsx`, edite serviços e etapas. Os projetos conceituais, resultados e referências visuais ficam em `app/Showcase.tsx`. Para alterar as cenas, consulte `app/effects.css` e os arquivos em `public/`.
-- Defina `NEXT_PUBLIC_WHATSAPP` com DDI, DDD e número comercial na Vercel ou em .env.local e faça um novo build. Esse número será público. Sem a variável, o visitante escolhe o destinatário no WhatsApp. O site não armazena os dados do formulário.
+- Defina `NEXT_PUBLIC_WHATSAPP` com DDI, DDD e número comercial na Vercel ou em .env.local e faça um novo build. Esse número será público. Sem a variável, o formulário e o simulador usam o número comercial definido em `app/page.tsx`. O site não armazena os dados do formulário.
 - A onda em `app/Wave.tsx` usa Canvas e um shader WebGL. Se o aparelho não oferecer WebGL, o desenho permanece estático.
 
 ## Recursos visuais
@@ -15,3 +15,10 @@ Use Node 24 e execute `npm ci` e `npm run dev`. Para verificar a versão de prod
 - As imagens de serviços foram renderizadas em Blender. Os vídeos de NØVA e Forma são estudos conceituais sem áudio. As duas fotos usadas no vídeo Forma vêm do Unsplash [interior 1](https://images.unsplash.com/photo-1600210492486-724fe5c67fb0) e [interior 2](https://images.unsplash.com/photo-1600607687939-ce8a6c25118c).
 - A máscara de continentes em `public/map.png` foi gerada com [Natural Earth, escala 1:110m](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/). Os trajetos do globo são ilustrativos.
 - A pausa do primeiro painel desativa a animação contínua e exibe os projetos em sequência vertical. A versão com movimento reduzido inicia nesse modo.
+
+## Experiências interativas
+
+- As conversas em `Automation` e as comparações em `Compare` são demonstrações locais. A órbita mostra a stack do próprio site. Em `app/Studio.tsx`, personalize o configurador alterando `options` e `goals`. O pedido é gerado localmente. O envio depende da ação do visitante no WhatsApp.
+- Para exibir os depoimentos, preencha `stories` em `app/Studio.tsx` apenas com relatos aprovados e mídias autorizadas para publicação no site e no repositório público. Sem dados a seção fica oculta.
+- O robô usa Three.js com um render estático de reserva em `public/wavebot.webp`. O áudio é sintetizado pelo navegador depois de ativado no menu. Só a preferência de tema é gravada no armazenamento local.
+- Digite WAVE fora de campos de entrada ou abra o terminal no rodapé. O comando `ajuda` lista os efeitos locais disponíveis. Não há execução de comandos do sistema.
